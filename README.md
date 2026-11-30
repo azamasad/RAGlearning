@@ -2,7 +2,19 @@
 
 A local, private knowledge assistant over supermarket pamphlets (Lidl, Edeka, and later other shops), built in small steps so that every part of retrieval-augmented generation can be explained afterwards.
 
-The north star is in `docs/`. Phase 1 extraction is `rag/extract.py`. Later phases are not built.
+The north star is in `docs/`. Commands, from the repo root, with the data folder outside the repo:
+
+```bash
+python3 -m rag.extract --data-root ~/rag-data --pdf FILE --document-id ID --store lidl --title TITLE
+python3 -m rag.chunk --data-root ~/rag-data --document-id ID
+python3 -m rag.index --data-root ~/rag-data --document-id ID --embedding-model MODEL
+python3 -m rag.ask --data-root ~/rag-data --question "..." --k K --embedding-model MODEL
+python3 -m rag.ask --data-root ~/rag-data --question "..." --k K --embedding-model MODEL --generate
+python3 -m rag.chunk --data-root ~/rag-data --stock
+python3 -m rag.serve --data-root ~/rag-data --embedding-model MODEL
+```
+
+`--generate` is the answer step. Without it, retrieval is saved and no answer is written. The embedding model name is yours to choose and record. Keyword search is not built.
 
 ## What this is
 

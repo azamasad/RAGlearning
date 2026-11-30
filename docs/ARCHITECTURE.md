@@ -154,7 +154,7 @@ Chroma runs as a library inside the Python process and writes the `indexes/chrom
 - hybrid ranking, rerankers, and query rewriting
 - multi-chunk pages, overlapping windows, and parent-child chunks
 - an agent that decides which tool to call
-- a user interface
+- a user interface beyond the one page in `rag/serve.py`
 - any call to a host other than local Ollama
 
 Each of the retrieval absences has a door in phase 7. The door opens with a journal entry that names the failed questions. The offers table and the agent do not have a door in this plan.

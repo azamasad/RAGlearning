@@ -1,6 +1,6 @@
 # Pipeline
 
-Status: step 1 is `rag/extract.py`. Later steps are not built.  
+Status: steps 1 to 5 and the stock note are built. Keyword search (step 6) is not, until a recorded miss asks for it.  
 Date: 30 November 2026
 
 This is the contract for the later implementation. It names the steps, the records, and the checks. It does not choose model names or numeric thresholds. Those are written into [JOURNAL.md](JOURNAL.md) the first time a phase needs them, under decision D14.

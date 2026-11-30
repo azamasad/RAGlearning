@@ -73,6 +73,35 @@ def extract(pdf, out, doc):
     print(f"{len(pages)} pages. status stays needs_review until you compare them with the PDF")
 
 
+def ingest(data_root, pdf, document_id, store, title, valid_from="unknown", valid_to="unknown"):
+    if document_id != Path(document_id).name or document_id in {".", ".."}:
+        raise ValueError("document-id must be a file name, not a path")
+    pdf = Path(pdf).expanduser()
+    if not pdf.is_file():
+        raise ValueError(f"pdf not found: {pdf}")
+    root = Path(data_root).expanduser().resolve()
+    pamphlets = root / "pamphlets"
+    pamphlets.mkdir(parents=True, exist_ok=True)
+    dest = pamphlets / f"{document_id}.pdf"
+    if pdf.resolve() != dest:
+        shutil.copy2(pdf, dest)
+    out = root / "extracted" / document_id
+    out.mkdir(parents=True, exist_ok=True)
+    extract(dest, out, {
+        "document_id": document_id,
+        "source_type": "pamphlet",
+        "store": store.lower(),
+        "title": title,
+        "valid_from": valid_from,
+        "valid_to": valid_to,
+        "language": "de",
+        "source_path": str(dest),
+        "added_on": date.today().isoformat(),
+        "status": "needs_review",
+    })
+    return out
+
+
 def main():
     p = argparse.ArgumentParser(description="Extract one pamphlet PDF (docs/PIPELINE.md step 1)")
     p.add_argument("--data-root", type=Path, required=True)
@@ -83,30 +112,10 @@ def main():
     p.add_argument("--valid-from", default="unknown")
     p.add_argument("--valid-to", default="unknown")
     a = p.parse_args()
-    if a.document_id != Path(a.document_id).name or a.document_id in {".", ".."}:
-        p.error("document-id must be a file name, not a path")
-    if not a.pdf.expanduser().is_file():
-        p.error(f"pdf not found: {a.pdf}")
-    root = a.data_root.expanduser().resolve()
-    pamphlets = root / "pamphlets"
-    pamphlets.mkdir(parents=True, exist_ok=True)
-    dest = pamphlets / f"{a.document_id}.pdf"
-    if a.pdf.resolve() != dest:
-        shutil.copy2(a.pdf, dest)
-    out = root / "extracted" / a.document_id
-    out.mkdir(parents=True, exist_ok=True)
-    extract(dest, out, {
-        "document_id": a.document_id,
-        "source_type": "pamphlet",
-        "store": a.store.lower(),
-        "title": a.title,
-        "valid_from": a.valid_from,
-        "valid_to": a.valid_to,
-        "language": "de",
-        "source_path": str(dest),
-        "added_on": date.today().isoformat(),
-        "status": "needs_review",
-    })
+    try:
+        ingest(a.data_root, a.pdf, a.document_id, a.store, a.title, a.valid_from, a.valid_to)
+    except ValueError as exc:
+        p.error(str(exc))
 
 
 if __name__ == "__main__":
