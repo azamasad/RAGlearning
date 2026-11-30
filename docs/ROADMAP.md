@@ -30,9 +30,9 @@ No phase in this file asks you to type offers out of a PDF.
 
 **Build.**
 
-- Install Ollama.
+- Install Ollama on Mane. The MacBook is only the SSH client.
 - Switch off any cloud, turbo, or remote-model feature the version provides. Write the exact switch you used in the journal.
-- Bind it to localhost.
+- Bind it to localhost and Mane’s Tailscale address. Confirm it is not reachable from the public internet.
 - Pull one small chat model that can follow instructions in German and English. Record the name.
 - Ask one shop question you care about, for example whether a staple is a good buy this week. Save the question and the answer in the journal. There is no PDF in this phase.
 

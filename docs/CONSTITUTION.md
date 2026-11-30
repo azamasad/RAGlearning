@@ -16,11 +16,11 @@ Build a local system that:
 - cites the file and the page
 - says when the pages do not support an answer
 - can take a household stock note into account when that note was actually retrieved
-- stays on this computer
+- stays on your own machines, reached from the MacBook over Tailscale
 
 ## Rules
 
-1. **Local runtime.** Models run through Ollama on this machine. Embeddings, OCR, document processing, and indexes stay on this machine. Localhost is the only network surface. Documents are never sent to an online converter, hosted notebook, or hosted database.
+1. **Local runtime.** Models run through Ollama on Mane and, later, on Firmino. The MacBook holds neither models nor the index. Embeddings, OCR, and Chroma stay on Mane. Ollama and the RAG service are reachable on localhost and over your Tailscale tailnet, and not on the public internet. Documents are never sent to an online converter, hosted notebook, or hosted database.
 2. **No API keys.** The project does not call external LLM or embedding APIs, and it does not grow a configuration slot for one.
 3. **Installation is the connected step.** Model weights, language packs, and Python packages may be downloaded once, on purpose, and recorded. After that, ingestion, search, and answering must be able to run with the network unused.
 4. **The pamphlet is read by the pipeline.** Products and prices are not typed in by hand. The text that is searched is the text the extractor saved.

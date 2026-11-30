@@ -93,3 +93,9 @@ The constitution is the rulebook. This file is the history.
 **Decision.** The November 2026 eight-week programme is the source of the architecture and the principles. [ROADMAP.md](ROADMAP.md) replaces it as the working plan for this corpus.  
 **Because.** The weekly programme assumed a mixed reading collection and a long run-up before a useful loop. This project learns the same ideas by building the pamphlet loop.  
 **Revisit when.** You want a second corpus. Reuse the same phases. Do not restart a parallel curriculum.
+
+## D16 — MacBook is the client, Mane holds the index
+
+**Decision.** The MacBook is only an access point, over the Tailscale tailnet you already run. Mane is the RAG server: files, extraction, embeddings, Chroma, retrieval, and the first answers (`llama3.1:8b`). Firmino is unused until a written switch sends the already-retrieved prompt to `qwen3:30b-a3b-instruct-2507-q4_K_M`. Firmino does not keep a second index. Pingpong is not modified. This amends the localhost-only wording in D4. The ban on cloud models and API keys stands.  
+**Because.** Both machines are servers, and you work from the MacBook. Mane can keep a small embedding model beside an 8B. Firmino loads one model at a time, so it is a poor place to embed every question, and it is the right place for the German 30B answer once the 8B is visibly weak.  
+**Revisit when.** You turn on the Firmino answer step, or you decide the 8B on Mane is enough and Firmino stays unused.

@@ -6,9 +6,11 @@ There is no application code in this repository yet. These documents are the nor
 
 ## What this is
 
-You drop a pamphlet PDF into a local folder. The pipeline extracts the text of each page, including local OCR when a page is only a picture, stores one searchable chunk per page, and answers questions from those pages. Answers name the file and the page. A short household stock note can sit beside the pamphlets so a question can consider what you already have.
+You use a MacBook. Mane and Firmino are the servers. The one-page split is [docs/STRATEGY.md](docs/STRATEGY.md).
 
-Everything runs on this computer through Ollama. There are no API keys and no cloud model calls.
+You drop a pamphlet PDF onto Mane. The pipeline extracts the text of each page, including local OCR when a page is only a picture, stores one searchable chunk per page, and answers questions from those pages. Answers name the file and the page. A short household stock note can sit beside the pamphlets so a question can consider what you already have.
+
+Models run through Ollama on your own machines, reached over Tailscale. There are no API keys and no cloud model calls.
 
 ## Reading order
 
@@ -16,6 +18,7 @@ Read these in order once. After that, keep the roadmap and the journal beside th
 
 | Order | Document | What it decides |
 | --- | --- | --- |
+| 0 | [docs/STRATEGY.md](docs/STRATEGY.md) | Which machine does which step |
 | 1 | [docs/CONSTITUTION.md](docs/CONSTITUTION.md) | The rules that later work is not allowed to break |
 | 2 | [docs/DECISIONS.md](docs/DECISIONS.md) | What we already chose, and why |
 | 3 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How a PDF becomes a cited answer |

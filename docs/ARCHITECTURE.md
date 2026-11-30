@@ -47,7 +47,7 @@ This is the explanation the finished system should support. The blanks are fille
 7. A price in the answer is trustworthy only when I can find that price in the extracted text of a cited page, and that text matches the original PDF.
 8. The model can still write a smooth sentence that the pages do not support. That is why we keep the retrieved pages and check them.
 9. My stock influences the answer only when the stock note is among the retrieved documents.
-10. The whole path stays on this computer. Ollama listens on localhost. Chroma and SQLite are files. OCR is a local program.
+10. The index stays on Mane. The MacBook only connects over Tailscale. Ollama listens on localhost and the tailnet. Chroma and SQLite are files on Mane. OCR is a local program on Mane. Firmino, when switched on, only receives the prompt for the answer.
 
 ## Layers
 
@@ -173,6 +173,6 @@ Repair the earliest broken class. A generation change cannot fix an empty OCR pa
 
 ## Local operation
 
-Ollama is bound to localhost. Any cloud, turbo, or remote-model feature the installed version offers is switched off, and the exact switch is written in the journal during phase 0. Model pulls and package installs are the planned connected activity. After that, asking a question uses only local processes and local files.
+Ollama is bound to localhost and the Tailscale address of that server. Any cloud, turbo, or remote-model feature the installed version offers is switched off, and the exact switch is written in the journal during phase 0. Model pulls and package installs are the planned connected activity. After that, a question from the MacBook crosses only your tailnet, to Mane.
 
-The check is observational: the process listens on localhost only, and a normal question does not require the network. The checklist is in phase 0 of the roadmap.
+The check is observational: the process is not reachable from the public internet, and a normal question does not call a cloud model. The checklist is in phase 0 of the roadmap. The machine split is in [STRATEGY.md](STRATEGY.md).

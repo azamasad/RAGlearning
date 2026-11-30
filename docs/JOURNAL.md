@@ -22,7 +22,7 @@ Filled the first time you install something, then updated when one setting chang
 | Usefulness rule for a text layer | | | Phase 1, then frozen |
 | k | | | Phase 4 |
 | Cloud or remote-model switch | | | What you turned off, in Ollama’s own words |
-| Where Ollama listens | | | Expected: this computer only |
+| Where Ollama listens | | | Expected: localhost and the Tailscale address, not the public internet |
 
 When a value changes, add a new row. Leave the old row.
 
@@ -201,7 +201,7 @@ Write this in one sitting, without opening the other documents. Then correct it 
 7. The chat model is allowed to use:
 8. A citation is honest when:
 9. My stock affects an answer when:
-10. I know the pipeline stayed on this computer because:
+10. I know the pipeline stayed on my machines because:
 
 ### Corrections after you looked back
 
