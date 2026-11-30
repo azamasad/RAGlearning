@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pipeline step 1. Provisional rule until the journal freezes one: no letter means OCR."""
+"""Pipeline step 1. Provisional rule until the journal freezes one: no letter or digit means OCR."""
 
 import argparse
 import json
@@ -15,7 +15,8 @@ OCR_DPI = 300  # not in the plan; tesseract's usual working resolution
 
 
 def useful(text):
-    return any(ch.isalpha() for ch in text)
+    # A price with no word is still an offer. Do not send it to OCR.
+    return any(ch.isalnum() for ch in text)
 
 
 def ocr(page):
@@ -26,38 +27,45 @@ def ocr(page):
         page.get_pixmap(dpi=OCR_DPI).save(img)
         run = subprocess.run(["tesseract", str(img), "stdout", "-l", "deu"], capture_output=True)
     if run.returncode:
-        print(run.stderr.decode()[:400])
+        print(run.stderr.decode(errors="replace")[:400])
         return ""
-    return run.stdout.decode()
+    return run.stdout.decode(errors="replace")
 
 
 def extract(pdf, out, doc):
     src = pymupdf.open(pdf)
     pages, tesseract_missing = [], False
-    for i, page in enumerate(src, start=1):
-        text, method = page.get_text(), "text_layer"
-        if not useful(text):
-            got = ocr(page)
-            if got is None:
-                tesseract_missing = True
-                text, method = "", "empty"
-            elif useful(got):
-                text, method = got, "ocr"
-            else:
-                text, method = "", "empty"
-        (out / f"p{i}.txt").write_text(text)
-        rec = {
-            "document_id": doc["document_id"],
-            "page_number": i,
-            "char_count": len(text),
-            "extraction_method": method,
-            "source_path": str(pdf),
-        }
-        if method == "ocr":
-            rec["ocr_languages"] = "deu"
-        pages.append(rec)
-        print(f"p{i} {method} {len(text)}")
-    src.close()
+    try:
+        page_count = src.page_count
+        for i, page in enumerate(src, start=1):
+            text, method = page.get_text(), "text_layer"
+            if not useful(text):
+                got = ocr(page)
+                if got is None:
+                    tesseract_missing = True
+                    text, method = "", "empty"
+                elif useful(got):
+                    text, method = got, "ocr"
+                else:
+                    text, method = "", "empty"
+            (out / f"p{i}.txt").write_text(text)
+            rec = {
+                "document_id": doc["document_id"],
+                "page_number": i,
+                "char_count": len(text),
+                "extraction_method": method,
+                "source_path": str(pdf),
+            }
+            if method == "ocr":
+                rec["ocr_languages"] = "deu"
+            pages.append(rec)
+            print(f"p{i} {method} {len(text)}")
+    finally:
+        src.close()
+    for old in out.glob("p*.txt"):
+        number = old.stem[1:]
+        if number.isdigit() and int(number) > page_count:
+            old.unlink()
     if tesseract_missing:
         print("tesseract is not installed; weak pages stay empty")
     (out / "pages.json").write_text(json.dumps(pages, indent=2) + "\n")
@@ -75,6 +83,10 @@ def main():
     p.add_argument("--valid-from", default="unknown")
     p.add_argument("--valid-to", default="unknown")
     a = p.parse_args()
+    if a.document_id != Path(a.document_id).name or a.document_id in {".", ".."}:
+        p.error("document-id must be a file name, not a path")
+    if not a.pdf.expanduser().is_file():
+        p.error(f"pdf not found: {a.pdf}")
     root = a.data_root.expanduser().resolve()
     pamphlets = root / "pamphlets"
     pamphlets.mkdir(parents=True, exist_ok=True)

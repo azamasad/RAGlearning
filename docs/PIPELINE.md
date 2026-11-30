@@ -84,7 +84,7 @@ Checks before the document may be called ready:
 - Every `ocr` page is listed, so you know which citations rest on OCR.
 - Every `empty` page is listed.
 
-The usefulness rule is written after you see the first file, then treated as frozen. A starting point to consider, and to accept or rewrite in the journal: a page is unusable when it has no alphabetic words, or when the words are present but a glance shows they are not the words on the page. Do not OCR a page whose text layer already contains the offers.
+The usefulness rule is written after you see the first file, then treated as frozen. A starting point to consider, and to accept or rewrite in the journal: a page is unusable when it has no letters and no digits. A page of prices is an offer, so it stays as the text layer. Do not OCR a page whose text layer already contains the offers. When the words are present but a glance shows they are not the words on the page, that page fails the rule too.
 
 ## Step 2 — Chunk
 
