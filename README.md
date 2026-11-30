@@ -2,7 +2,7 @@
 
 A local, private knowledge assistant over supermarket pamphlets (Lidl, Edeka, and later other shops), built in small steps so that every part of retrieval-augmented generation can be explained afterwards.
 
-There is no application code in this repository yet. These documents are the north star. Implementation starts only when a phase in the roadmap says to build it, and only within the rules in the constitution.
+The north star is in `docs/`. Phase 1 extraction is `rag/extract.py`. Later phases are not built.
 
 ## What this is
 
