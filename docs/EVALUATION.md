@@ -84,6 +84,10 @@ For each generated answer:
 
 A baseline answer with no retrieved pages is marked only to show what the chat model does alone. It is not a competing configuration of the system.
 
+## What to expect
+
+Semantic search is weak on numbers. Questions about exact prices, units (per kilo against per pack), and comparisons between shops will miss more often than questions about products. A recommendation from your stock is the hardest case. Record these misses. They are the useful result, not a sign that the plan failed.
+
 ## How to fill a row
 
 1. Confirm the supporting page in the PDF viewer, or confirm that no page supports the question.

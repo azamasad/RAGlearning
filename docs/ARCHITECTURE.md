@@ -61,7 +61,7 @@ This is the explanation the finished system should support. The blanks are fille
 | 6. Retrieval | Python | Embed the question, take the top k chunks, show them, and only then allow generation. |
 | 7. Generation | Ollama | Write an answer from the retrieved chunks, with citations and an explicit gap when the chunks are insufficient. |
 
-A notebook is the workbench through the early phases. A repeatable script replaces the notebook once the same steps must run on a second PDF. A local UI is a thin front on layer 6 and layer 7 after phase 9, and it must still show the retrieved pages.
+A notebook is the workbench through the early phases. A repeatable script replaces the notebook once the same steps must run on a second PDF. A small web page served from Mane is a thin front on ingestion, layer 6 and layer 7, built after phase 5 (D12). It returns from an upload at once, runs the work in the background, and always shows the retrieved pages above the answer.
 
 ## The path of one PDF
 
@@ -114,7 +114,7 @@ These rules are the contract for the prompt. Implementation must put them in the
 
 ## What lives on disk
 
-Planned local layout, created when the phase that needs it begins:
+Planned layout on Mane, created when the phase that needs it begins. Data folders (`pamphlets/`, `notes/`, `extracted/`, `indexes/`, `logs/`) live under one data root outside the repository checkout and are excluded from assistant indexing (rule 16). `eval/`, `experiments/` and `docs/` live in the repository.
 
 | Path | Contents | In git |
 | --- | --- | --- |

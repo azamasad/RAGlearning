@@ -22,7 +22,7 @@ Build a local system that:
 
 1. **Local runtime.** Models run through Ollama on Mane and, later, on Firmino. The MacBook holds neither models nor the index. Embeddings, OCR, and Chroma stay on Mane. Ollama and the RAG service are reachable on localhost and over your Tailscale tailnet, and not on the public internet. Documents are never sent to an online converter, hosted notebook, or hosted database.
 2. **No API keys.** The project does not call external LLM or embedding APIs, and it does not grow a configuration slot for one.
-3. **Installation is the connected step.** Model weights, language packs, and Python packages may be downloaded once, on purpose, and recorded. After that, ingestion, search, and answering must be able to run with the network unused.
+3. **Installation is the connected step.** Model weights, language packs, and Python packages may be downloaded once, on purpose, and recorded. After that, ingestion, search, and answering must be able to run with no internet access. Traffic between your own machines is allowed.
 4. **The pamphlet is read by the pipeline.** Products and prices are not typed in by hand. The text that is searched is the text the extractor saved.
 5. **Document identity is allowed.** You may record which shop a file belongs to, the validity dates printed on it, and the local path. That is the label on the folder, not a transcription of the offers.
 6. **Every factual claim has a source, or an explicit gap.** A price, a date, a product, or a comparison is tied to a document id and a page. If the retrieved pages do not contain it, the answer says the collection does not show it.
@@ -35,6 +35,7 @@ Build a local system that:
 13. **Human judgement is the score.** Your inspection of pages and answers is the measure of correctness. An automated score may be added later as a second opinion. It does not replace the inspection.
 14. **One subject.** The collection is supermarket pamphlets plus the household stock note. Other topics wait until this collection has a complete, explained loop.
 15. **Copyrighted sources stay out of git.** PDFs, extracted pamphlet text, and generated answers about those pamphlets remain local. The repository holds the plan, the code (when it exists), and notes that do not copy the pamphlets.
+16. **Development tools do not read your data.** An AI coding assistant (Cursor on Mane or Firmino, or a cloud agent) may send what it reads to a cloud model. Pamphlet PDFs, extracted text, the stock note, and the question log live in a data folder outside the repository and are excluded from assistant indexing. When you want help with one page, paste a short excerpt on purpose. The system itself still never calls a cloud model.
 
 ## What “done” means for a phase
 
@@ -52,6 +53,7 @@ These are real techniques. They are not part of this system until the roadmap’
 - cloud inference, cloud OCR, and cloud vector databases
 - a hand-maintained price database
 - live browsing of shop websites during answering
+- automated scraping of shop websites
 - automatic purchasing
 
 ## How to change a rule

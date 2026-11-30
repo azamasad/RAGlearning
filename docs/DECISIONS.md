@@ -44,7 +44,8 @@ The constitution is the rulebook. This file is the history.
 
 **Decision.** Every page is extracted with PyMuPDF. A page whose text layer is empty or unusable is sent through local OCR (Tesseract, via OCRmyPDF or an equivalent local tool) with the German language pack. The method is stored on the page record.  
 **Because.** Many pamphlet pages are real text, and OCR is slower and noisier. Some prices exist only in pictures, and those pages are invisible to search until OCR runs.  
-**Revisit when.** The first pamphlet has been compared page by page and the written rule for “unusable text layer” needs a new threshold.
+**Revisit when.** The first pamphlet has been compared page by page and the written rule for “unusable text layer” needs a new threshold.  
+**Added 30 November 2026.** Tesseract is often poor on pamphlets (large price digits, stylised fonts, text over photos). When the page comparison shows that, run one experiment on the same pages: a local vision model through Ollama reads the page image instead. Compare the two by eye. Speed is not a concern here, but memory is (see D17). Verify that the chosen model reads German well before trusting it.
 
 ## D8 — Chroma now, keyword search after a miss
 
@@ -72,9 +73,9 @@ The constitution is the rulebook. This file is the history.
 
 ## D12 — The interface waits
 
-**Decision.** Questions are asked from a notebook or a small Python command until phase 9. A local Streamlit screen is optional after the pipeline is already trustworthy.  
-**Because.** A screen makes it easier to stop looking at the retrieved pages.  
-**Revisit when.** Phase 9’s exit test is met and you want the same pipeline, with the retrieved pages still visible, in a small local UI.
+**Decision.** Phases 1 to 5 run from a notebook or a small Python command. After phase 5’s exit is true, a small web page served from Mane wraps the same functions: upload a PDF, see per-page extraction status, ask a question, see the retrieved pages above the answer. It is opened from the MacBook browser. Uploads return at once and the work runs on Mane. It binds to localhost and the private network only, with no login (amended 30 November 2026; it was phase 9).  
+**Because.** A screen too early makes it easier to stop looking at the retrieved pages. After phase 5 you have already looked at them by hand, and the page makes uploading and asking practical from the MacBook.  
+**Revisit when.** The page hides the retrieved pages or the extraction status, or you want to expose it beyond your private network.
 
 ## D13 — Start with one PDF
 
@@ -99,3 +100,15 @@ The constitution is the rulebook. This file is the history.
 **Decision.** The MacBook is only an access point, over the Tailscale tailnet you already run. Mane is the RAG server: files, extraction, embeddings, Chroma, retrieval, and the first answers (`llama3.1:8b`). Firmino is unused until a written switch sends the already-retrieved prompt to `qwen3:30b-a3b-instruct-2507-q4_K_M`. Firmino does not keep a second index. Pingpong is not modified. This amends the localhost-only wording in D4. The ban on cloud models and API keys stands.  
 **Because.** Both machines are servers, and you work from the MacBook. Mane can keep a small embedding model beside an 8B. Firmino loads one model at a time, so it is a poor place to embed every question, and it is the right place for the German 30B answer once the 8B is visibly weak.  
 **Revisit when.** You turn on the Firmino answer step, or you decide the 8B on Mane is enough and Firmino stays unused.
+
+## D17 — Mane’s Ollama is shared with Pingpong
+
+**Decision.** RAG uses the same Ollama on Mane that Pingpong uses. RAG changes no Ollama setting and no model Pingpong depends on. RAG answers use `llama3.1:8b`, which is already installed, plus one small embedding model. A vision model for OCR is a deliberate experiment run when Pingpong is idle. Pingpong’s global context length of 8192 tokens applies, so the real prompt size is measured in phase 5, and a prompt that would be cut is reduced and logged instead. RAG calls Ollama directly and does not pass through Pingpong’s queue, so questions are not asked while Pingpong is busy.  
+**Because.** The two projects share one 16 GB machine and one GPU memory limit. Pingpong’s router limits itself to one request at a time and assumes it controls the queue.  
+**Revisit when.** A measured collision, eviction, or truncation shows this is not enough, or Pingpong’s settings change.
+
+## D18 — Development tools stay away from the data
+
+**Decision.** Code is written in this repository and runs on Mane, and later Firmino, where Cursor can run and check it. Pamphlet PDFs, extracted text, the stock note, and the question log sit in a data folder outside the repository and outside assistant indexing. Excerpts are shared with an assistant only on purpose. Shop websites are not scraped automatically. A leaflet page saved by hand is an allowed second source type, used to compare extraction quality.  
+**Because.** A cloud-backed coding assistant can send what it reads to a cloud model, which would break the privacy rule for the stock note and the logs. Scraping adds a second project, breaks when sites change, may breach site terms, and would remove the extraction problem you are trying to learn from.  
+**Revisit when.** You decide the pamphlets themselves are public enough to share with the assistant. The stock note and the question log stay private either way.

@@ -30,7 +30,8 @@ No phase in this file asks you to type offers out of a PDF.
 
 **Build.**
 
-- Install Ollama on Mane. The MacBook is only the SSH client.
+- Before anything else, get one real Lidl or Edeka PDF and check whether its pages have a text layer or are flat images. This decides how much of phase 1 is OCR.
+- Install Ollama on Mane if it is not already there. Pingpong already uses it: change no setting and pull no model Pingpong depends on, and check that Pingpong still answers afterwards.
 - Switch off any cloud, turbo, or remote-model feature the version provides. Write the exact switch you used in the journal.
 - Bind it to localhost and Mane’s Tailscale address. Confirm it is not reachable from the public internet.
 - Pull one small chat model that can follow instructions in German and English. Record the name.
@@ -128,7 +129,7 @@ Package installs and the model pull are the connected part. Say so in the journa
 
 **Exit.** Ten run records have answers. At least one answer says the collection does not show the fact. At least one baseline sits beside a grounded answer. You can narrate how a page moved from Chroma into the prompt.
 
-**Leave for later.** A user interface. More documents.
+**Leave for later.** More documents. The web page waits until this phase’s exit is true, then it is built as a wrapper (D12).
 
 ## Phase 6 — The stock note
 
@@ -181,7 +182,7 @@ Include, across the sheet, questions that are answerable from one page, question
 - Re-ask three questions from the evaluation sheet.
 - Add three questions that compare the two documents or that depend on validity dates.
 - Keep a local log of questions and answers.
-- Optionally, put a small local interface on top of the same retrieve-then-generate functions, with the hit pages visible.
+- Add the small web page if it is not built yet. It wraps the same functions and shows the hit pages.
 
 **Exit.** The second document reached `ready` or an explicit `needs_review` without a change to the constitution. Three old questions have new runs. You can give the ten-point explanation from the architecture doc in your own words, without reading it, and then patch anything you skipped by writing it into the journal.
 
@@ -192,7 +193,6 @@ These stay closed until phase 9, and then only as named experiments.
 - compare a framework’s retriever with the Python you wrote, on the same chunks
 - a local reranker
 - smaller chunks as the default, if phase 7 already showed a gain
-- a Streamlit screen, if phase 9’s optional UI was skipped
 - a second subject area, which gets its own corpus note and does not mix into the pamphlet collection
 
 Still closed after that: agents, fine-tuning, knowledge graphs, cloud models, and a hand-built price list.

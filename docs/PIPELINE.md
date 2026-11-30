@@ -146,7 +146,7 @@ Input: a run record whose hits you are willing to show the model.
 Output: the same run record with the chat model name, the answer, and the citations filled in.
 
 1. Build the prompt from the generation rules in the architecture doc and from the hit texts, in rank order.
-2. If the prompt exceeds the context window recorded in the journal, drop hits from the end of the list until it fits, and list them in `dropped_for_context`.
+2. If the prompt exceeds the context window recorded in the journal (8192 tokens on Mane while Pingpong’s global setting stands, D17), drop hits from the end of the list until it fits, and list them in `dropped_for_context`. Count the prompt size yourself. Ollama cuts an over-long prompt without warning.
 3. Call local Ollama. Save the answer.
 4. For the first run of a question, also save `baseline_without_context`.
 

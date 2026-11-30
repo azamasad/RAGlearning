@@ -22,6 +22,8 @@ Filled the first time you install something, then updated when one setting chang
 | Usefulness rule for a text layer | | | Phase 1, then frozen |
 | k | | | Phase 4 |
 | Cloud or remote-model switch | | | What you turned off, in Ollama’s own words |
+| Path from Mane to Firmino | | | LAN or Tailscale, and the measured request that proved it |
+| Pingpong still answering after RAG changes | | | Check after every model pull |
 | Where Ollama listens | | | Expected: localhost and the Tailscale address, not the public internet |
 
 When a value changes, add a new row. Leave the old row.

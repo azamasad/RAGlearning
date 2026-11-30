@@ -118,6 +118,7 @@ These are properties of the material, not bugs in the plan.
 
 - research papers, articles, and unrelated notes, until this loop is finished and a new decision adds a second subject
 - a live URL as a source the answerer is allowed to open
+- automated scraping of shop sites. A leaflet page you saved yourself (Print to PDF, or saved HTML) is allowed as a second source type, and is worth ingesting beside a flat PDF of the same pamphlet to compare extraction quality
 - a second copy of the same offers in a spreadsheet
 - pages you retyped because OCR looked imperfect
 
